@@ -65,7 +65,7 @@ export default function Navbar() {
           </ul>
 
           <div className="navbar-cta">
-            <a className="navbar-tel" href="tel:+31600000000">Bel ons</a>
+            <a className="navbar-tel" href="tel:+31638138585">Bel ons</a>
             <a className="navbar-btn" href="#offerte">Gratis offerte</a>
           </div>
 
@@ -140,7 +140,7 @@ export default function Navbar() {
                 <a className="nav-drawer-cta" href="#offerte" onClick={close}>
                   Gratis offerte
                 </a>
-                <a className="nav-drawer-tel" href="tel:+31600000000">
+                <a className="nav-drawer-tel" href="tel:+31638138585">
                   +31 6 00 000 000
                 </a>
               </motion.div>
