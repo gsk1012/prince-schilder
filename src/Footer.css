@@ -137,6 +137,23 @@
   letter-spacing: 0.025em;
 }
 
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-credit {
+  font-size: clamp(10.5px, 0.78vw, 12px);
+  color: rgba(244, 242, 238, 0.3);
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-credit:hover {
+  color: #c8a028;
+}
+
 /* ── Tablet ── */
 @media (max-width: 900px) {
   .footer-inner {
@@ -167,5 +184,10 @@
     flex-direction: column;
     gap: 5px;
     text-align: center;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    gap: 5px;
   }
 }

@@ -81,7 +81,12 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <span className="footer-copy">© 2026 Prince Schilder en Klusbedrijf. Alle rechten voorbehouden.</span>
-          <span className="footer-kvk">KvK 92911056</span>
+          <span className="footer-meta">
+            <span className="footer-kvk">KvK 92911056</span>
+            <a className="footer-credit" href="https://bluestardevelopment.nl" target="_blank" rel="noopener">
+              Website door BlueStar Development
+            </a>
+          </span>
         </div>
       </div>
     </footer>
