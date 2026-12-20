@@ -1,0 +1,20 @@
+.brands { background: var(--ink); padding: .5rem max(5.5vw, (100vw - 84rem) / 2) clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+.brands-tape { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.5rem, 3.5vw, 3.5rem); }
+.brands-tape li {
+  display: grid; place-items: center; width: clamp(9rem, 15vw, 12.5rem); height: clamp(3.6rem, 5.2vw, 4.4rem); padding: 0 1.4rem;
+  background: var(--tape, #e5d7ac); box-shadow: 0 6px 14px -8px #000c;
+  clip-path: polygon(0 6%, 3% 0, 6% 8%, 9% 0, 100% 0, 98% 14%, 100% 30%, 97% 48%, 100% 66%, 98% 84%, 100% 100%, 0 100%, 2% 82%, 0 64%, 3% 46%, 0 28%, 2% 14%);
+  transform: rotate(var(--tilt)); transition: transform .35s cubic-bezier(.23, 1, .32, 1);
+}
+.brands-tape li:nth-child(1) { --tilt: -3deg; }
+.brands-tape li:nth-child(2) { --tilt: 2deg; }
+.brands-tape li:nth-child(3) { --tilt: -1.5deg; }
+.brands-tape li:nth-child(4) { --tilt: 3deg; }
+.brands-tape li:hover { transform: rotate(0deg) translateY(-3px); }
+/* logo 'gedrukt' in donkere inkt op de tape */
+.brands-tape img { width: 100%; height: 55%; object-fit: contain; filter: brightness(0); opacity: .82; mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: reduce) { .brands-tape li { transition: none; } }
+@media (max-width: 820px) {
+  .brands-tape { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .brands-tape li { width: 100%; }
+}

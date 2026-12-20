@@ -1,0 +1,119 @@
+/* Contact als één groen geschilderde muur: links de gegevens, rechts de werkbon die met tape aan de muur hangt. */
+.contact { background: var(--green, #355343); }
+.contact .request { display: flex; align-items: center; padding-left: 0; }
+.werkbon {
+  container-type: inline-size;
+  position: relative; width: 100%; max-width: 40rem; margin-left: 0; padding: clamp(2rem, 3.6vw, 3.25rem);
+  background: #fffdf8; box-shadow: 0 40px 70px -30px #0b130dcc, 0 2px 6px #0b130d33; transform: rotate(-.6deg);
+}
+.werkbon::before, .werkbon::after {
+  content: ""; position: absolute; top: -.85rem; width: 6.5rem; height: 1.6rem; background: var(--tape, #e5d7ac); opacity: .94; box-shadow: 0 1px 3px #191c1826;
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 100% 0, 96% 20%, 100% 40%, 95% 60%, 100% 80%, 96% 100%, 0 100%, 4% 75%, 0 50%, 5% 25%);
+}
+.werkbon::before { left: 2rem; transform: rotate(-5deg); }
+.werkbon::after { right: 2rem; transform: rotate(4deg); }
+.werkbon input, .werkbon textarea { background-color: #fbf8f1; }
+
+/* Dienstkeuze als verfstalen */
+.swatches { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.swatches legend { font-size: .94rem; font-weight: 500; margin-bottom: .6rem; padding: 0; }
+.swatch { position: relative; display: grid; grid-template-rows: 2.6rem auto; background: #fff; border: 1px solid #d9d4c6; cursor: pointer; transition: transform .2s cubic-bezier(.23, 1, .32, 1), box-shadow .2s, border-color .2s; }
+.swatch input { position: absolute; opacity: 0; pointer-events: none; }
+.swatch-color { background: var(--coat); border-bottom: 1px solid #191c1814; }
+.swatch-name { padding: .5rem .6rem .55rem; font-size: .8rem; font-weight: 500; line-height: 1.25; }
+.swatch:hover { transform: translateY(-2px); box-shadow: 0 10px 18px -12px #191c1866; }
+.swatch:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 12px 20px -12px #191c1880; transform: translateY(-3px) rotate(-1deg); }
+.swatch:has(input:focus-visible) { outline: 2px solid #355343; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .swatch, .swatch:hover, .swatch:has(input:checked) { transition: none; transform: none; } }
+
+@media (max-width: 820px) {
+  .contact .request { padding: 3rem 5.5vw 4rem; }
+  .werkbon { margin: 0; transform: none; padding: 2rem 1.25rem; }
+}
+
+/* Houd ook de langste dienstnaam leesbaar op een smalle werkbon. */
+@container (width < 29rem) {
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (width < 19rem) {
+  .werkbon h3 { font-size: 1.75rem; }
+  .swatches { grid-template-columns: 1fr; gap: .5rem; }
+  .swatch { grid-template: auto / 3rem 1fr; align-items: center; }
+  .swatch-color { align-self: stretch; border: 0; }
+  .swatch-name { font-size: .9rem; padding: .7rem; }
+}
+
+
+/* Contact: links kop + direct contact, rechts de werkbon. Boven- en onderkant lijnen uit. */
+.contact.contact-wall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 7vw, 7rem); align-items: stretch; padding: clamp(5rem, 9vw, 8rem) max(5.5vw, (100vw - 84rem) / 2); }
+.contact.contact-wall .request { display: block; padding: 0; }
+.contact.contact-wall .werkbon { margin: 0; max-width: none; }
+
+.contact-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(2.5rem, 3.8vw, 4rem);
+  padding-block: 1.5rem .5rem;
+  color: var(--cream);
+}
+.contact-head h2 {
+  font-size: clamp(3rem, 5.4vw, 5.4rem);
+  line-height: 1;
+}
+.contact-direct {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  font-style: normal;
+  max-width: 100%;
+}
+.contact-direct p { color: var(--paper); }
+.contact-direct .contact-phone {
+  gap: .55em;
+  margin-left: -.2em;
+  padding: .5em .9em;
+  font: 400 clamp(1.7rem, 2.8vw, 2.7rem)/1.1 var(--display);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.contact-phone svg { width: .87em; }
+.contact-phone::after { display: none; }
+.contact-phone::before { transform: rotate(-1.6deg); }
+.contact-mail {
+  display: inline-block;
+  align-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--paper);
+  font-size: clamp(1rem, 1.38vw, 1.28rem);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: .33em;
+  overflow-wrap: anywhere;
+}
+.contact-mail:hover { color: var(--gold); }
+.contact-bus {
+  width: 100%;
+  max-width: 35rem;
+  text-align: center;
+}
+.contact-bus img { height: auto; }
+.contact-bus figcaption {
+  margin-top: .75rem;
+  font-size: .95rem;
+  color: var(--cream);
+}
+@media (max-width: 900px) {
+  .contact.contact-wall { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .contact.contact-wall .werkbon { transform: none; }
+  .contact-head { padding: 0; gap: 2rem; }
+  .contact-head h2 { font-size: min(12vw, 4rem); }
+  .contact-direct { gap: .85rem; }
+  .contact-bus { max-width: 29rem; align-self: center; }
+}
+@media (min-width: 620px) and (max-width: 900px) {
+  .contact-head { align-items: center; text-align: center; }
+  .contact-direct { justify-items: center; }
+}

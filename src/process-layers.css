@@ -1,0 +1,25 @@
+/* Zo werken we: de drie stappen als drie verflagen op een muur (kaal, grondverf, eindlaag).
+   Elke kaart wordt bij het in beeld komen met een rollerbeweging ingekleurd. */
+.process.layers ol { gap: clamp(1rem, 2vw, 1.75rem); }
+.process.layers li { border-top: 0; padding-top: 0; }
+.layer {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: clamp(19rem, 26vw, 24rem); padding: clamp(1.5rem, 2.4vw, 2.25rem); margin-bottom: 1.75rem;
+  color: var(--ink); background: transparent;
+}
+.layer::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  /* lichte rollerstructuur over de verfkleur */
+  background: var(--korrel), var(--coat);
+  -webkit-mask: url(/coat.svg) center / 100% 100% no-repeat; mask: url(/coat.svg) center / 100% 100% no-repeat;
+}
+.layer-name { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.layer h3 { font-size: clamp(1.7rem, 2.3vw, 2.3rem); margin: 0 0 .8rem; color: inherit; }
+.layer p { color: inherit; opacity: .78; max-width: 32ch; margin: 0; }
+.process.layers li:nth-child(1) .layer { --coat: #e8e1d2; }
+.process.layers li:nth-child(2) .layer { --coat: #c9d3c4; }
+.process.layers li:nth-child(3) .layer { --coat: #355343; color: var(--cream); }
+.process.layers .process-faq { border-top: 0; padding-top: 0; }
+@media (max-width: 820px) {
+  .layer { min-height: 15rem; }
+}

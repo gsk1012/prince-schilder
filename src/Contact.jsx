@@ -1,240 +1,90 @@
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import './Contact.css';
+import Verfstreek from './Verfstreek'
+import { useState } from 'react'
+import { coats, services } from './services'
+import bus from './assets/verf/schildersbus.svg'
+import './contact-werkbon.css'
 
-const BELOFTES = [
-  'Reactie binnen 1 werkdag',
-  'Vrijblijvende offerte',
-  'Persoonlijk advies aan huis',
-];
+const hints = {
+  binnenschilderwerk: 'Bijvoorbeeld de muren en plafonds van twee slaapkamers van 12 m² in Amsterdam.',
+  buitenschilderwerk: 'Bijvoorbeeld vier houten kozijnen op de eerste verdieping in Haarlem.',
+  behangen: 'Bijvoorbeeld één wand van vier meter breed met patroonbehang.',
+  stucwerk: 'Bijvoorbeeld het glad maken van de muren in de woonkamer.',
+  'kleine-klussen': 'Bijvoorbeeld plinten plaatsen en de kitranden in de keuken vervangen.',
+}
 
-const FADE = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
-};
+export default function Contact({ service, choose }) {
+  const [status, setStatus] = useState('idle')
 
-export default function Contact() {
-  const reduce = useReducedMotion();
-  const [form, setForm] = useState({ naam: '', email: '', dienst: '', bericht: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-
-  function handleChange(e) {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setSending(true);
+  async function submit(event) {
+    event.preventDefault()
+    if (status === 'sending') return
+    const form = Object.fromEntries(new FormData(event.currentTarget))
+    setStatus('sending')
     try {
-      const res = await fetch('https://formspree.io/f/xwvjqdrn', {
+      const response = await fetch('https://formspree.io/f/xwvjqdrn', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(form),
-      });
-      if (res.ok) setSubmitted(true);
-    } finally {
-      setSending(false);
+      })
+      setStatus(response.ok ? 'sent' : 'error')
+    } catch {
+      setStatus('error')
     }
   }
 
   return (
-    <section className="contact" id="contact">
-      <span id="offerte" className="ct-offerte-anchor" aria-hidden="true" />
-      <div className="ct-bleed-top" aria-hidden="true" />
-
-      <div className="ct-inner">
-
-        {/* ── Full-width headline ── */}
-        <div className="ct-head">
-          <motion.h2
-            className="ct-headline"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-          >
-            Vraag een gratis offerte <span className="ct-accent">aan.</span>
-          </motion.h2>
-
-        </div>
-
-        {/* ── Two-column: info left, form right ── */}
-        <div className="ct-grid">
-
-          {/* LEFT: tagline + contact details */}
-          <div className="ct-left">
-            <motion.p
-              className="ct-tagline"
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Vul het formulier in of neem direct contact op. Wij reageren binnen 1 werkdag met een vrijblijvende offerte op maat.
-            </motion.p>
-
-            <motion.div
-              className="ct-info-list"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
-              variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
-            >
-              <motion.a href="tel:+31638138585" className="ct-info-item" variants={FADE}>
-                <span className="ct-info-label">Telefoon</span>
-                <span className="ct-info-value">06 38 13 85 85</span>
-              </motion.a>
-              <motion.a href="mailto:gsinghkaur1012@gmail.com" className="ct-info-item" variants={FADE}>
-                <span className="ct-info-label">E-mail</span>
-                <span className="ct-info-value">gsinghkaur1012@gmail.com</span>
-              </motion.a>
-              <motion.span className="ct-info-item" variants={FADE}>
-                <span className="ct-info-label">Werkgebied</span>
-                <span className="ct-info-value">Amsterdam &amp; omgeving</span>
-              </motion.span>
-            </motion.div>
-
-            <motion.div
-              className="ct-beloftes"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
-              variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } } }}
-            >
-              {BELOFTES.map((b, i) => (
-                <motion.span key={i} className="ct-belofte" variants={FADE}>
-                  <svg className="ct-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3 8.5l3.5 3.5 6.5-7" stroke="#c8a028" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {b}
-                </motion.span>
+    <section className="contact contact-wall" id="contact">
+      <header className="contact-head">
+        <h2>Vertel ons over <span>uw <Verfstreek>klus</Verfstreek></span></h2>
+        <address className="contact-direct">
+          <p>Bel Gurdeep Singh rechtstreeks.</p>
+          <a className="action contact-phone" href="tel:+31638138585" aria-label="Bel Gurdeep Singh op 06 38 13 85 85">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 4l4-1q2-.4 3 2l2 5q.7 2-1 3l-2 2q2 4 7 7l2-3q1-1 3 0l5 2q2 1 1 3l-1 3q-1 3-5 2C14 27 5 18 3 9Q2 5 5 4Z" />
+              <path d="M20 5q7 1 8 8M20 10q3 0 3 3" />
+            </svg>
+            06 38 13 85 85
+          </a>
+        </address>
+        <figure className="contact-bus">
+          <img src={bus} width="590" height="255" alt="" loading="lazy" />
+          <figcaption>Amsterdam en heel Noord-Holland</figcaption>
+        </figure>
+      </header>
+      <div className="request" id="offerte">
+        <div className="werkbon">
+        <h3>Vrijblijvende offerte</h3>
+        {status === 'sent' ? (
+          <p role="status">Bedankt voor uw aanvraag. We nemen binnen één werkdag contact met u op.</p>
+        ) : (
+          <form onSubmit={submit}>
+            <p>We reageren binnen één werkdag.</p>
+            <div className="contact-fields">
+              <label>Uw naam<input name="naam" required autoComplete="name" /></label>
+              <label>E-mailadres<input type="email" name="email" required autoComplete="email" /></label>
+            </div>
+            <fieldset className="swatches">
+              <legend>Waarmee kunnen we u helpen?</legend>
+              {[...services.map(([id, title]) => [id, title]), ['anders', 'Anders']].map(([id, title]) => (
+                <label key={id} className="swatch" style={{ '--coat': coats[id] }}>
+                  <input type="radio" name="dienst" value={id} checked={service === id} onChange={() => choose(id)} />
+                  <span className="swatch-color" aria-hidden="true" />
+                  <span className="swatch-name">{title}</span>
+                </label>
               ))}
-            </motion.div>
-
-            {/* Testimonial */}
-            <motion.div
-              className="ct-testimonial"
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-            >
-              <p className="ct-testi-quote">
-                "Gurdeep heeft onze woonkamer perfect geschilderd. Strak werk, op tijd opgeleverd en echt een vakman."
-              </p>
-              <span className="ct-testi-attr">Layla Bouabid, Amsterdam</span>
-            </motion.div>
-
-          </div>
-
-          {/* RIGHT: Form */}
-          <motion.div
-            className="ct-form-card"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.14 }}
-          >
-            {!submitted ? (
-              <form className="ct-form" onSubmit={handleSubmit} noValidate>
-                <div className="ct-form-header">
-                  <span className="ct-form-eyebrow">Offerte aanvragen</span>
-                </div>
-
-                <div className="ct-fields">
-                  <div className="ct-field">
-                    <label className="ct-label" htmlFor="ct-naam">Uw naam</label>
-                    <input
-                      id="ct-naam"
-                      className="ct-input"
-                      type="text"
-                      name="naam"
-                      value={form.naam}
-                      onChange={handleChange}
-                      placeholder="Jouw naam"
-                      required
-                      autoComplete="name"
-                    />
-                  </div>
-
-                  <div className="ct-field">
-                    <label className="ct-label" htmlFor="ct-email">E-mailadres</label>
-                    <input
-                      id="ct-email"
-                      className="ct-input"
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="Jouw e-mailadres"
-                      required
-                      autoComplete="email"
-                    />
-                  </div>
-
-                  <div className="ct-field ct-field--full">
-                    <label className="ct-label" htmlFor="ct-dienst">Welke dienst?</label>
-                    <select
-                      id="ct-dienst"
-                      className="ct-select"
-                      name="dienst"
-                      value={form.dienst}
-                      onChange={handleChange}
-                    >
-                      <option value="">Kies een dienst...</option>
-                      <option value="binnenschilderwerk">Binnenschilderwerk</option>
-                      <option value="buitenschilderwerk">Buitenschilderwerk</option>
-                      <option value="behangen">Behangen</option>
-                      <option value="stucwerk">Stucwerk &amp; afwerking</option>
-                      <option value="kleine-klussen">Kleine klussen</option>
-                      <option value="anders">Anders</option>
-                    </select>
-                  </div>
-
-                  <div className="ct-field ct-field--full">
-                    <label className="ct-label" htmlFor="ct-bericht">Uw bericht</label>
-                    <textarea
-                      id="ct-bericht"
-                      className="ct-textarea"
-                      name="bericht"
-                      value={form.bericht}
-                      onChange={handleChange}
-                      placeholder="Vertel kort over je project, de ruimte en eventuele wensen..."
-                      rows={5}
-                    />
-                  </div>
-                </div>
-
-                <button type="submit" className="ct-submit" disabled={sending}>
-                  {sending ? 'Versturen...' : 'Stuur aanvraag'}
-                  {!sending && (
-                    <svg className="ct-submit-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
-                </button>
-              </form>
-            ) : (
-              <motion.div
-                className="ct-success"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <span className="ct-success-icon" aria-hidden="true" />
-                <p className="ct-success-title">Aanvraag ontvangen</p>
-                <p className="ct-success-body">
-                  Bedankt, {form.naam || 'u'}. Wij nemen binnen 1 werkdag contact met u op.
-                </p>
-              </motion.div>
-            )}
-          </motion.div>
-
+            </fieldset>
+            <label>Uw klus en woonplaats
+              <textarea name="bericht" rows="4" placeholder={hints[service] || 'Wat mogen we voor u doen en waar is de klus?'} />
+            </label>
+            {status === 'error' && <p role="alert">Versturen is niet gelukt. Probeer het opnieuw of neem telefonisch contact op.</p>}
+            <button type="submit" className="action" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Versturen…' : 'Aanvraag versturen'}
+            </button>
+          </form>
+        )}
         </div>
       </div>
-      <div className="ct-bleed-bottom" aria-hidden="true" />
-
     </section>
-  );
+  )
 }

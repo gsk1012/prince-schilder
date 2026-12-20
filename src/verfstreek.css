@@ -1,0 +1,37 @@
+.streek {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+.baan {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  left: -3%;
+  width: 104%;
+  top: 80%;
+  height: .33em;
+  color: var(--gold);
+  transform: rotate(-1.6deg);
+}
+.baan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url('./assets/verf/onderstreping.png') center / 100% 100% no-repeat;
+}
+.hero .baan { top: 77%; left: -2%; transform: rotate(-1.2deg); color: #e4c487; }
+.services .baan { transform: rotate(.7deg); color: #c9d3c4; }
+.about .baan { color: #668770; width: 99%; transform: rotate(-2.2deg); }
+.process .baan { width: 110%; transform: rotate(.8deg); }
+.contact .baan { transform: rotate(-2.4deg); color: var(--tape); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .streek:not(.gerold) .baan::before { clip-path: inset(0 100% 0 0); }
+  .gerold .baan::before { animation: verf-aanbrengen .95s cubic-bezier(.42,.03,.18,1) .12s both; }
+}
+@keyframes verf-aanbrengen {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}

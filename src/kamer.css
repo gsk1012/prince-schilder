@@ -1,0 +1,183 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: calc(var(--mast-height) + clamp(2rem, 6svh, 4.5rem)) 0 clamp(2rem, 6svh, 4.5rem) var(--gutter);
+  background: var(--verf);
+  color: #fff9eb;
+}
+
+/* De foto en het muurmasker delen altijd dezelfde uitsnede. */
+.kamer {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  container-type: size;
+}
+.kamer-beeld {
+  position: absolute;
+  width: max(85cqw, 177.778cqh);
+  aspect-ratio: 16 / 9;
+  top: 50%;
+  right: 7%;
+  transform: translate(12%, -50%);
+  isolation: isolate;
+}
+.kamer-beeld img { height: 100%; }
+.kamer-beeld::before, .kamer-beeld::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--pigment);
+  mask: url('./assets/verf/muren.svg') center / 100% 100% no-repeat;
+}
+/* De eerste laag behoudt het raamlicht, de tweede bepaalt de dekking. */
+.kamer-beeld::before { mix-blend-mode: color; opacity: .76; }
+.kamer-beeld::after { opacity: var(--licht); }
+
+/* De kwast loopt op grote schermen langs de kamer, op mobiel erboven. */
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  mask: linear-gradient(black,black) left / 39% 100% no-repeat,
+        url('./assets/verf/kwast.png') 49% 0 / 21% 100% no-repeat;
+}
+.hero::before { background: var(--verf); }
+.hero::after { background: url('./assets/verf/korrel.png'); opacity: .09; }
+
+.hero h1 {
+  font: 400 min(7vw, 6rem)/1.01 var(--display);
+  letter-spacing: -.037em;
+  margin-left: -.035em;
+}
+.hero h1 > span { display: block; }
+.hero-copy p {
+  max-width: min(33vw, 26rem);
+  margin-top: clamp(.95rem, 2.3svh, 1.85rem);
+  color: #f2efdf;
+  font-size: clamp(1.05rem, 1.24vw, 1.17rem);
+  line-height: 1.57;
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.3vw, 2.5rem);
+  margin-top: clamp(1.65rem, 4svh, 2.5rem);
+}
+.hero .action span { font-size: inherit; line-height: inherit; }
+.stalen {
+  min-width: 0;
+  width: fit-content;
+  margin-top: clamp(3rem, 9svh, 7.5rem);
+  border: none;
+}
+.stalen legend { font-size: .93rem; font-weight: 500; }
+.stalen-rij { display: flex; align-items: center; margin: .55rem 0 0 -.3rem; }
+.stalen label { display: grid; place-items: center; width: 3.35rem; height: 3.25rem; }
+.stalen input {
+  all: unset;
+  cursor: pointer;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.stalen input::before, .stalen input::after {
+  content: '';
+  position: absolute;
+}
+.stalen input::before {
+  inset: 4px;
+  background: var(--staal);
+  mask: url('./assets/verf/staal.png') center / 100% 100% no-repeat;
+}
+.stalen input:checked::after {
+  inset: 32% 42% 40% 40%;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.stalen input:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.stalen-rij span {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: .85rem;
+  font-size: 1rem;
+}
+.stalen-rij span::before { content: ''; width: 2rem; height: 1px; background: currentColor; opacity: .65; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero, .hero::before { transition: background-color .55s; }
+  .kamer-beeld::before, .kamer-beeld::after { transition: background-color .55s, opacity .55s; }
+  .stalen input::before { transition: transform .3s ease-out; }
+  @media (hover: hover) {
+    .stalen input:hover::before { transform: translateY(-4px); }
+  }
+}
+
+@media (max-width: 1100px) {
+  .stalen label { width: 2.9rem; height: 2.9rem; }
+  .stalen-rij span { font-size: .93rem; margin-left: .5rem; gap: .6rem; }
+  .stalen-rij span::before { width: 1.2rem; }
+}
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .hero {
+    --room: clamp(18rem, 43svh, 58vw);
+    align-content: start;
+    min-height: 0;
+    padding: calc(var(--mast-height) + clamp(2.6rem, 5svh, 4rem)) 5.5vw calc(var(--room) + 2rem);
+  }
+  .hero::before, .hero::after {
+    inset: 0 0 calc(var(--room) - 4.5rem);
+    mask: linear-gradient(black,black) top / 100% calc(100% - 6.9rem) no-repeat,
+          url('./assets/verf/dwars.png') bottom / 100% 7rem no-repeat;
+  }
+  .kamer { inset: auto 0 0; height: var(--room); }
+  .kamer-beeld { right: 0; width: max(100cqw, 177.778cqh); transform: translate(0, -50%); }
+  .hero h1 { font-size: min(15.25vw, 5.8rem); }
+  .hero-copy p { max-width: 27rem; margin-top: .8rem; font-size: 1rem; }
+  .hero-actions { margin-top: 1.5rem; }
+  .stalen { margin-top: 2.25rem; }
+  .stalen-rij { margin-top: .25rem; }
+  .stalen legend { font-size: .86rem; }
+}
+@media (min-width: 541px) and (max-width: 960px), (min-width: 961px) and (max-aspect-ratio: 1/1) {
+  .hero { justify-items: center; text-align: center; }
+  .hero-copy p, .stalen legend { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+}
+@media (max-width: 540px) {
+  .hero { --room: max(17rem, 77vw); }
+  .hero-actions { gap: 1.35rem; }
+  .hero .action span span { display: none; }
+  .hero .action, .hero .under { font-size: .9rem; }
+  .hero .action { padding-inline: 1.15rem; gap: .6rem; }
+  .stalen label { width: 2.75rem; height: 2.75rem; }
+}
+@media (max-width: 389px) {
+  .stalen-rij span::before { display: none; }
+  .stalen-rij span { font-size: clamp(.8rem, 4vw, .93rem); margin-left: .2rem; }
+}
+@media (max-width: 350px) {
+  .hero-actions { gap: .85rem; }
+  .stalen-rij span { margin-left: 0; }
+}
+
+/* Temper alleen het licht op het plafond achter de witte navigatie. */
+@media (min-width: 961px) and (aspect-ratio > 1/1) {
+  .kamer::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--mast-height) * 2.4);
+    background: linear-gradient(to bottom, #0d160fbb, #0d160f8c 30%, transparent);
+  }
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 590 255" stroke="#1b2b23" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <title>De schildersbus van Prince</title>
+  <defs>
+    <pattern id="arcering" width="5" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v8" stroke-width="1.25"/>
+    </pattern>
+    <g id="band">
+      <circle r="35.5" fill="#19261f"/>
+      <path d="M-31-5a32 32 0 0 1 57-15M30 7a31 31 0 0 1-36 24" stroke="#929b7f" stroke-width="1.25"/>
+      <circle r="23" fill="#f3e7c9"/>
+      <circle r="18" stroke-width="4" stroke-dasharray="6 5"/>
+      <circle r="12" fill="#a5b3a0"/>
+      <path d="M-9-3q3-8 12-6m-11 9v1" stroke="#fff5da" stroke-width="2.5"/>
+      <path d="M-6 7Q5 13 9 2" stroke-width="1.5"/>
+      <circle r="3" fill="#27382d"/>
+    </g>
+    <g id="steun" fill="#d9c99d">
+      <path d="M0 50l5-23h6l6 23h-5l-4-15-3 15Z"/>
+      <path d="M-6 48h29v5H-6Z"/>
+    </g>
+    <g id="ladder" fill="#d9ab70" stroke-width="2">
+      <path d="M4 3l310-1v8L4 11Z"/>
+      <path d="M15 12V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6m22 6V6"/>
+      <path d="M0 9l319-1v7L0 16Z"/>
+      <path d="M6 12h72m59 0 81-1m61 0h32" stroke="#ffedc4" stroke-width="1.1"/>
+      <path d="M0 9h6v7H0Zm313-1h6v7h-6Z" fill="#a4a897"/>
+    </g>
+  </defs>
+
+  <!-- Klinkers en slagschaduw -->
+  <path d="M19 232q148-6 404 0l-47 4H67Zm456 3 98-2-15 5-65 1Z" fill="#1b2b23"/>
+  <g stroke="#c1c4a4" stroke-width="1.3">
+    <path d="M2 231h22m42 9 50-1m15 4h35m54-5h54m48 2 69-2m24 3h26m28 3h63m18-3h28m-528-8h8m136 8h6m85-2h10"/>
+    <path d="M26 238h20m-11 6h48m104-4 23-1m71 6h32m76-2h13m40-10h31m100-2h13" opacity=".58"/>
+  </g>
+
+  <!-- Dakdragers en de twee delen van de schuifladder -->
+  <use xlink:href="#steun" x="143"/>
+  <use xlink:href="#steun" x="359"/>
+  <use xlink:href="#ladder" x="87" y="18"/>
+  <use xlink:href="#ladder" x="108" y="6"/>
+  <path d="M149 8l8 26m-3-26 8 26m200-26 8 26m-3-26 8 26" stroke-width="3.3" stroke="#212e25"/>
+  <path d="M144 38h16m200 0h16M137 49 121 11" stroke-width="2"/>
+
+  <!-- Carrosserie -->
+  <path d="M61 144h345v61H61Z" fill="#18261f"/>
+  <path d="M29 189l3-58q0-6 5-10l11-8q17-28 41-56l8-5q9-5 41-5l258 1q26 0 31 16l5 117-2 17-28 1c-4-57-83-56-87 0H147c-2-54-80-57-86 0H37Z" fill="#f4e8cc" stroke-width="3.2"/>
+  <path d="M33 126q130-3 397-1l2 57-3 16-27 1c-4-57-83-56-87 0H147c-2-54-80-57-86 0H34l-5-9Z" fill="#628070"/>
+  <path d="M32 153l397-2 2 31-2 15-27 1c-4-56-83-55-87 0H147c-2-53-80-56-86 0H32Z" fill="#405e50"/>
+  <path d="M30 165v22l33-3q2-9 10-17Zm114 5h173l-5 15H149Zm250-5h34v20h-25Z" stroke="none" fill="url(#arcering)"/>
+  <path d="M28 153l403-2M87 59q96-3 339-1M41 121l387-1" stroke-width="1.4"/>
+  <path d="M39 130l386-1M155 190h149m-147 5h126" stroke="#c3cdb2" stroke-width="1.6"/>
+  <path d="M90 56l336-1m-47 5 41 1M166 64v123m13-123-1 116M310 116l1 59M412 63l3 117" stroke-width="1.4"/>
+  <path d="M401 64l3 51H181V65Z" stroke-width="1" stroke="#b6ae92"/>
+  <path d="M310 140h100m-93 3h90m-217 34h113" stroke-width="1.5"/>
+  <path d="M144 135h14v4h-14zm41 0h15v4h-15z" fill="#d6c6a9"/>
+  <path d="M416 91h12l1 20h-13Zm2 74h13v13h-13Z" fill="#c17f55"/>
+  <path d="M417 104h11m-9 69h11" stroke="#f8eaca" stroke-width="2"/>
+  <path d="M24 181h36l-3 18H28q-8 0-7-8Zm380 0h31v13q0 5-4 5h-24Z" fill="#b5bca4"/>
+  <path d="M24 194h30m356 0h22M25 185h30m353 0h25" stroke-width="1.5"/>
+  <path d="M31 134h12v17H30Z" fill="#efcb7d"/>
+  <path d="M30 157h18v7H30Z" fill="#1b2b23"/>
+  <path d="M37 170h14v6H37Z" fill="#edb75f" stroke-width="1.4"/>
+  <path d="M60 196c0-57 86-58 88 0m166 0c3-57 86-57 89 0" stroke="#1b2b23" stroke-width="6"/>
+  <path d="M59 190c9-52 82-52 90 2m164-1c11-55 82-48 91 0" stroke="#96a991" stroke-width="2.8"/>
+  <use xlink:href="#band" x="104" y="196"/>
+  <use xlink:href="#band" x="358" y="196"/>
+
+  <!-- Cabine, raamrubbers, spiegel en ruitenwisser -->
+  <path d="M53 113q13-24 39-52h8l-35 52Z" fill="#314c42"/>
+  <path d="M69 114l35-50 47-1q6 0 6 6v44Z" fill="#486759" stroke-width="3"/>
+  <path d="M111 64l-12 49h4l13-49Z" fill="#e1ddc2"/>
+  <path d="M78 109l23-35-9 35Z" fill="#bfcbb2" stroke-width="1.3"/>
+  <path d="M119 68h34v9q-17 1-28 25h-15Z" stroke="none" fill="#8da596"/>
+  <path d="M124 69l-11 21m23-21-19 31m25-31-11 18" stroke="#ebe6ca" stroke-width="2.4"/>
+  <path d="M146 113l-3-22q0-4 5-4h8v26ZM105 112l12-11m-4-6 9 11m-76 9 20-12" fill="#19291f"/>
+  <path d="M75 132l-5-15h-6l-2-13q0-6 10-6h5l1 18h-4l5 15Z" fill="#d0c7a8"/>
+  <path d="M66 103v10m-11 8h15m4 24v-10" stroke-width="1.2"/>
+
+  <!-- Belettering in Foglihten -->
+  <g stroke="none" fill="#273e32">
+    <path transform="translate(217.28 100) scale(.041 -.041)" d="M167 700L240 700C366.1 700 434 629.65 434 499C434 368.35 366.1 298 240 298L184 298L184 633C184 656 179 679 167 695ZM18 0L263 0L263 9L238 9C190 9 184 14 184 62L184 280L270 280C420.6 280 521 367.6 521 499C521 631 420.6 719 270 719L18 719L18 710L53 710C101 710 106 705 106 657L106 62C106 14 101 9 53 9L18 9Z"/>
+    <path transform="translate(242.71 100) scale(.041 -.041)" d="M18 0L296 0L296 9L238 9C190 9 184 14 184 62L184 648C184 671 179 688 167 700L167 701L271 701C392.55 701 458 629.6 458 497C458 363.75 392.55 292 271 292L225 292L225 275L237 275C282 275 303 249 336 198L406 90C437.48 41.4 472.25 -10.47 523.44 -10.47C547.04 -10.47 574.13 0.55 606 28L628 47L622.51 54.13L600.51 35.13C590.72 26.77 581.17 24 571.9 24C540 24 499.69 85.41 474 126L424 205C402.01 239.74 360 269 313 274L313 280L333 281C453 292 545 375 545 497C545 630 439 719 279 719L18 719L18 710L53 710C101 710 106 705 106 657L106 62C106 14 101 9 53 9L18 9Z"/>
+    <path transform="translate(270.97 100) scale(.041 -.041)" d="M18 0L273 0L273 9L238 9C190 9 184 13 184 61L184 656C184 704 190 708 238 708L273 708L273 719L18 719L18 710L53 710C101 710 106 706 106 658L106 61C106 13 101 9 53 9L18 9Z"/>
+    <path transform="translate(285.86 100) scale(.041 -.041)" d="M18 0L195 0L195 9L169 9C121 9 115 14 115 62L115 602C115 619 115 634 114 645L119 645C119 644 128.84 624.46 139 606L449 43C462 19 477 -9 477 -19L485 -19L485 647C485 695 501 710 549 710L565 710L565 719L359 719L359 710L404 710C452 710 468 695 468 647L468 220C468 203 468 189 469 178L463 178C463 182 456 196 445 215L171 719L18 719L18 710L44 710C92 710 98 705 98 657L98 62C98 14 92 9 44 9L18 9Z"/>
+    <path transform="translate(312.35 100) scale(.041 -.041)" d="M35 362C35 140 175 -8 385 -8C490 -8 586.93 40.26 626 140L609.24 146.57C574.57 62.37 482 10 387 10C216.05 10 124 138.8 124 378C124 593.81 212.25 710.01 376.13 710.01C475.07 710.01 572 640 577 550L580.01 457.44L598 458L589 747L580 746.72L582 674C582.28 663.98 583 653 585 645L578 643C576 650 572 658 567 663C516.29 706.47 451 727 384 727C174.6 727 35 581 35 362Z"/>
+    <path transform="translate(342.08 100) scale(.041 -.041)" d="M341 206L341 527L332 527L332 492C332 396 280 386 224 386L184 386L184 648C184 670 174 688 162 700L162 701L303 701C399 701 451 664 457 556L461 486L479 486L461 757L452.02 756.4L455 710L454 710C447 717 433 719 417 719L18 719L18 710L53 710C101 710 106 705 106 657L106 62C106 14 101 9 53 9L18 9L18 0L471 0C487 0 501 2 508 9L509 9L506.02 -37.44L515 -38L532 233L516 233L510 153C503 57 457 18 361 18L162 18L162 19C174 31 184 49 184 71L184 368L224 368C280 368 332 357 332 261L332 206Z"/>
+    <text x="291" y="112" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="8" letter-spacing="2">SCHILDER &amp; KLUSBEDRIJF</text>
+  </g>
+
+  <!-- Twee blikken, een roerhout en een ronde kwast -->
+  <g transform="rotate(-16 478 169)">
+    <path d="M474 175v-21l-4-23 13-1-2 23v24Z" fill="#d4aa71"/>
+    <path d="M471 141h12l-1 13h-10Z" fill="#bbbea8"/>
+    <path d="M472 140l-1-15 5 1 4-2 3 15Z" fill="#efe6c8"/>
+    <path d="M475 126v9m4-8v10m-6 10h8" stroke-width="1.3"/>
+  </g>
+  <path d="M496 175l10-53 6 1-11 55Z" fill="#c19764"/>
+  <path d="M456 164q22 5 55 0l-2 59q-24 8-50 0Z" fill="#dfce9e"/>
+  <ellipse cx="484" cy="164" rx="28" ry="5.2" fill="#f6ebd0"/>
+  <path d="M458 180q24 6 52 0l-1 35q-24 7-50 0Z" fill="#738879"/>
+  <path d="M461 168q5 0 5 21c0 6 6 6 6 0v-12q2-10 6-1c2 5 6 5 7-6" fill="#f4e8cc" stroke-width="1.5"/>
+  <path d="M456 176c-15 43 23 54 46 4m-45 38q28 8 53 0" stroke-width="1.8"/>
+  <circle cx="502" cy="180" r="3" fill="#c6bd9e"/>
+  <path d="M520 197l37-1-1 35q-18 6-35 0Z" fill="#ebe4ca"/>
+  <path d="M521 206q13 4 35 0v18q-19 4-35 1Z" fill="#be8457"/>
+  <ellipse cx="538" cy="197" rx="20" ry="4" fill="#e1cfa0"/>
+  <path d="M523 197q13-3 30 0m-26 12v13m4-11v8" stroke-width="1.4"/>
+</svg>

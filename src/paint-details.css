@@ -1,0 +1,144 @@
+/* Knoppen als afgescheurde stroken afplaktape. Het focuskader blijft buiten het masker. */
+.action {
+  --band: var(--tape);
+  --opdruk: var(--ink);
+  --laag: #fff3d4;
+  position: relative;
+  isolation: isolate;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--opdruk);
+  text-align: center;
+  padding: .95rem 1.85rem;
+  min-height: 3.5rem;
+}
+.action.donker, form .action {
+  --band: var(--green);
+  --laag: #1d392c;
+  --opdruk: #fffaeb;
+}
+.action::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(var(--laag),var(--laag)) left / 0 100% no-repeat,
+              linear-gradient(color-mix(in srgb, var(--band) 93%, transparent),color-mix(in srgb, var(--band) 93%, transparent)), url('./assets/verf/korrel.png');
+  background-color: var(--band);
+  mask: url('./assets/verf/tape.png') center / 100% 100% no-repeat;
+  transform: rotate(-.85deg);
+}
+.action::after {
+  content: '';
+  flex: none;
+  width: 1.75em;
+  height: 1em;
+  background: currentColor;
+  mask: url('./assets/verf/pijl.svg') center / contain no-repeat;
+}
+.action:is(:hover, :focus-visible):not(:disabled)::before { background-size: 100% 100%, auto, auto; transform: rotate(.5deg); }
+.action:focus-visible { outline-color: var(--band); }
+.action:is(:hover, :focus-visible)::after { transform: translateX(3px); }
+.mast .action { min-height: 3rem; padding: .65rem 1.55rem; }
+.mast .action::after { display: none; }
+.under { position: relative; }
+.under::after {
+  content: '';
+  position: absolute;
+  inset: auto -3% .35rem;
+  height: .42rem;
+  background-color: var(--gold);
+  mask: url('./assets/verf/onderstreping.png') center / 100% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action::before { transition: background-size .42s ease, transform .32s ease; }
+  .action::after { transition: transform .32s ease; }
+  .under:hover::after { transform: rotate(-2deg) scaleY(1.7); }
+}
+@media (max-width: 540px) {
+  .mast .action { padding: .55rem 1rem; min-height: 2.6rem; }
+}
+
+/* Formuliervelden: bij focus wordt de onderrand groen ingeschilderd. */
+input, textarea, select { background-image: linear-gradient(#355343, #355343); background-repeat: no-repeat; background-position: left bottom; background-size: 0 3px; transition: background-size .45s cubic-bezier(.65, 0, .35, 1), border-color .2s; }
+input:focus, textarea:focus, select:focus { background-size: 100% 3px; border-color: #355343; outline: none; }
+select { background-image: none; }
+
+/* Losse foto met de klantreactie over de rechteronderhoek. */
+.werkfoto {
+  position: relative;
+  width: 94%;
+  margin-left: 1%;
+  padding: 2.2%;
+  background: #fffcf6;
+  box-shadow: 0 2px 4px #30261512, 0 1rem 2rem -.6rem #30261533;
+  transform: rotate(-2.2deg);
+}
+.werkfoto img {
+  aspect-ratio: 1.04;
+  object-position: center 91%;
+  filter: saturate(.8);
+}
+.werkfoto::after {
+  content: '';
+  position: absolute;
+  top: 3%;
+  left: -5%;
+  width: 28%;
+  height: 5.7%;
+  background: var(--tape);
+  opacity: .93;
+  transform: rotate(-34deg);
+}
+.review figcaption::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--korrel), var(--green);
+  mask: url(/coat.svg) center / 100% 100% no-repeat;
+  transform: rotate(1.1deg);
+}
+
+.mast-content { position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  .action, .under, input, textarea { transition: none; }
+  .action:hover { box-shadow: none; }
+}
+
+/* De onderrand van elke verflaag steekt een stukje over de vorige muur. */
+.services, .about, .contact-wall, footer { position: relative; }
+.services::before, .about::before, .contact-wall::before, footer::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  inset-inline: 0;
+  height: clamp(1.7rem, 3.8vw, 5rem);
+  background: var(--overgang, var(--ink));
+  mask: url('./assets/verf/verfrand.png') center / 100% 100% no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+.about::before { --overgang: var(--paper); transform: scale(-1); }
+.contact-wall::before { --overgang: var(--green); }
+footer::before { transform: scale(-1); height: clamp(1.5rem, 2.4vw, 3rem); }
+footer, .brands { border: 0; }
+.about .wrap { padding-bottom: 2rem; }
+.about::after {
+  content: '';
+  display: block;
+  height: clamp(9.5rem, 17.73vw, 22rem);
+  background: url('./assets/verf/gracht.svg') center bottom / cover no-repeat;
+  margin-bottom: -1px;
+  margin-top: clamp(2.5rem, 6vw, 6rem);
+}
+.werkfoto::after, .werkbon::before, .werkbon::after, .brands-tape li {
+  clip-path: none;
+  mask: url('./assets/verf/tape.png') center / 100% 100% no-repeat;
+}
+.swatches .swatch-color { background-image: var(--korrel); mask: url(/coat.svg) center / 100% 100% no-repeat; }
+@media (max-width: 820px) {
+  .about::after { margin-top: 2rem; }
+  .process-head { row-gap: 2rem; }
+}

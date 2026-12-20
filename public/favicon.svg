@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Dark background -->
-  <rect width="64" height="64" fill="#0a0a0a"/>
-
-  <!-- Left roof -->
-  <path d="M4 38 L18 16 L32 38Z" fill="#c8a028"/>
-  <!-- Right roof -->
-  <path d="M32 38 L46 16 L60 38Z" fill="#c8a028"/>
-  <!-- Center roof (front, slightly lower) -->
-  <path d="M14 44 L32 20 L50 44Z" fill="#0a0a0a" stroke="#c8a028" stroke-width="2"/>
-  <path d="M15.5 44 L32 22 L48.5 44Z" fill="#c8a028"/>
-
-  <!-- Small window on center roof -->
-  <rect x="29.5" y="30" width="5" height="6" rx="2.5" fill="#0a0a0a"/>
-
-  <!-- Baseline -->
-  <rect x="4" y="43" width="56" height="2" fill="#c8a028" opacity="0.4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#191c18"/><path fill="#f7e9cc" fill-rule="evenodd" d="M15 10h19c22 0 21 27-1 27h-6v15h8v2H15v-2h6V12h-6Zm12 2v23h5c16 0 16-23 0-23Z"/></svg>

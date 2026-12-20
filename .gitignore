@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vercel
+
+# Lokale tool-bestanden
+.playwright-cli
+.impeccable

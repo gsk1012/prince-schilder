@@ -1,0 +1,138 @@
+.services {
+  padding-block: clamp(4rem, 6vw, 6rem) clamp(6rem, 10vw, 10rem);
+  background: var(--ink);
+  color: var(--cream);
+}
+.services h2 { margin-bottom: clamp(2.2rem, 3.8vw, 3.5rem); }
+.stalenboek {
+  position: relative;
+  --tussen: .46rem;
+  --kant: clamp(1.25rem, 2vw, 2rem);
+  --tekening: clamp(2.3rem, 3.45vw, 3.35rem);
+  --ruimte: clamp(.85rem, 1.4vw, 1.25rem);
+}
+.stalenboek ul { list-style: none; display: grid; gap: var(--tussen); }
+.dienst {
+  display: grid;
+  grid-template-areas: 'titel' 'uitleg';
+  width: 49%;
+  color: var(--inkt);
+}
+.dienst::before {
+  content: '';
+  grid-area: 1 / 1 / -1 / 2;
+  background: var(--coat); background-image: var(--korrel);
+  mask: url(/coat.svg) center / 100% 100% no-repeat;
+  transform: rotate(var(--schuin, -.28deg));
+}
+.dienst:nth-child(even) { --schuin: .25deg; }
+.dienst h3 { grid-area: titel; z-index: 1; font-size: clamp(1.5rem, 2.4vw, 2.32rem); }
+.dienst button {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: var(--tekening) 1fr 1.7rem;
+  align-items: center;
+  gap: var(--ruimte);
+  padding: clamp(.78rem, 1.05vw, 1rem) var(--kant);
+  text-align: left;
+  letter-spacing: inherit;
+}
+.dienst button:focus-visible { outline-color: var(--cream); outline-offset: 0; }
+.dienst button[aria-expanded=true] { cursor: default; }
+.dienst-pijl { width: 100%; }
+.dienst button[aria-expanded=true] .dienst-pijl { transform: rotate(90deg); }
+.dienst-info { grid-area: uitleg; }
+.dienst-tekst {
+  position: relative;
+  padding: 0 var(--kant) 1.75rem calc(var(--kant) + var(--tekening) + var(--ruimte));
+}
+.dienst-tekst p { font-size: clamp(1rem, 1.15vw, 1.12rem); max-width: 43ch; line-height: 1.52; }
+.dienst-tekst .action { margin-top: 1.25rem; font-size: .92rem; padding: .8rem 1.5rem; min-height: 3rem; }
+.dienst-foto {
+  position: absolute;
+  inset: -.75rem 2% auto 56%;
+  height: clamp(32rem, 42vw, 39.5rem);
+  transform: rotate(1.7deg);
+  --rand: clamp(.75rem, 1.25vw, 1.25rem);
+  box-shadow: 0 1.15rem 2rem -.6rem #0005;
+}
+.dienst-foto::before {
+  content: '';
+  position: absolute;
+  inset: 3% -1% -1% 0;
+  z-index: -1;
+  background: var(--coat);
+  transform: rotate(-5deg);
+  mask: url(/coat.svg) center / 100% 100% no-repeat;
+}
+.dienst-foto::after {
+  content: '';
+  position: absolute;
+  top: -1rem;
+  left: 30%;
+  transform: rotate(-7deg);
+  width: 40%;
+  height: clamp(2rem, 3.45vw, 3rem);
+  background: var(--tape);
+  opacity: .94;
+  mask: url('./assets/verf/tape.png') center / 100% 100% no-repeat;
+}
+/* Eén vaste afdruk. Tel de twee beelden op zodat de ondergrond niet doorschemert. */
+.afdruk {
+  position: absolute;
+  inset: 0;
+  border: var(--rand) solid #f5efe0;
+  isolation: isolate;
+}
+.afdruk img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: center 43%;
+  mix-blend-mode: plus-lighter;
+}
+.afdruk img[aria-hidden=true] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .afdruk img { transition: opacity .42s ease-in-out; }
+  .dienst-foto::before { transition: background-color .42s ease-in-out; }
+  .dienst::before, .dienst-pijl { transition: transform .32s ease; }
+  .dienst:has(button[aria-expanded=false]:is(:focus-visible,:hover))::before { transform: translateX(.6rem) rotate(.3deg); }
+  .dienst button[aria-expanded=false]:hover .dienst-pijl { transform: translateX(.5rem); }
+}
+
+@media (max-width: 850px) {
+  .stalenboek {
+    --kant: clamp(.75rem, 3vw, 1.25rem); --ruimte: .65rem; --tekening: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--tussen);
+  }
+  .stalenboek ul { display: contents; }
+  .dienst { width: 100%; grid-column: 1; }
+  /* Dezelfde afdruk staat op mobiel tussen de kop en de uitleg van het open staal. */
+  .dienst:has(button[aria-expanded=true]) {
+    grid-row: var(--open-rij) / span 3;
+    grid-template-rows: subgrid;
+    grid-template-areas: 'titel' '.' 'uitleg';
+    row-gap: 0;
+  }
+  .dienst h3 { font-size: clamp(1.2rem, 5.65vw, 1.8rem); }
+  .dienst button { grid-template-columns: var(--tekening) 1fr 1.15rem; padding-block: .95rem; }
+  .dienst-foto {
+    grid-area: calc(var(--open-rij) + 1) / 1;
+    position: relative;
+    inset: auto;
+    margin: calc(.85rem - var(--tussen)) auto calc(1.5rem - var(--tussen));
+    --rand: .42rem;
+    height: auto;
+    width: 88%;
+    aspect-ratio: 1.9;
+    transform: rotate(1deg);
+  }
+  .dienst-foto::before { display: none; }
+  .dienst-foto::after { top: -.75rem; height: 1.6rem; }
+  .dienst-tekst { padding: 0 6% 1.55rem; }
+  .dienst-tekst p { max-width: 60ch; }
+  .dienst-tekst .action { padding-inline: 1.2rem; }
+}
