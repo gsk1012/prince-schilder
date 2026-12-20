@@ -27,7 +27,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="wrap foot-base">
-        <span>© {new Date().getFullYear()} Prince Schilder en Klusbedrijf · KvK 92911056</span>
+        <span>© {new Date().getFullYear()} Prince Schilder en Klusbedrijf · KvK 92911056 · <a href="/privacy.html">Privacybeleid</a></span>
         <a href="https://bluestardevelopment.nl" target="_blank" rel="noopener noreferrer">Gebouwd door BlueStar Development</a>
       </div>
     </footer>
